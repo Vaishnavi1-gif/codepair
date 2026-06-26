@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and aggregate stats",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "streak": { "type": "number" },
+        "studyHours": { "type": "number" },
+        "avgScore": { "type": "number" }
+      },
+      "required": ["id", "email", "name"]
+    },
+    "Document": {
+      "title": "Uploaded Document",
+      "description": "Represents an uploaded document metadata and extracted text content",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileType": { "type": "string" },
+        "extractedText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "fileName", "fileType", "extractedText", "createdAt"]
+    },
+    "Summary": {
+      "title": "AI Summary",
+      "description": "Represents AI generated smart summary and core notes for a document",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "docId": { "type": "string" },
+        "summaryText": { "type": "string" },
+        "keyConcepts": { "type": "array" },
+        "importantQuestions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "docId", "summaryText", "createdAt"]
+    },
+    "Note": {
+      "title": "Smart Notes",
+      "description": "AI generated structured headings, formulas, and bullet points",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "docId": { "type": "string" },
+        "notesText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "docId", "notesText", "createdAt"]
+    },
+    "Flashcard": {
+      "title": "AI Flashcards Collection",
+      "description": "Generated study flashcards list for memorization",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "docId": { "type": "string" },
+        "cards": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "docId", "cards", "createdAt"]
+    },
+    "Quiz": {
+      "title": "AI Quiz Collection",
+      "description": "Smart generated questions (MCQ, True/False, Fill in blanks, Short Answer)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "docId": { "type": "string" },
+        "questions": { "type": "array" },
+        "score": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "docId", "questions", "completed", "createdAt"]
+    },
+    "Planner": {
+      "title": "Study Planner Entry",
+      "description": "Represents scheduled topics, exam dates, and reminder events",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "date", "completed", "createdAt"]
+    },
+    "Notification": {
+      "title": "App Notification",
+      "description": "In-app alerts for uploads, summaries, achievements",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "type": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "read", "createdAt"]
+    },
+    "Progress": {
+      "title": "Analytics Tracker",
+      "description": "Stores dynamic tracking data, streak history, hours active",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "studyHours": { "type": "number" },
+        "streak": { "type": "number" },
+        "weeklyHours": { "type": "array" },
+        "completedTopics": { "type": "array" },
+        "avgScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "studyHours", "streak", "weeklyHours", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/Document" },
+      "description": "Uploaded student documents"
+    },
+    "/summaries/{summaryId}": {
+      "schema": { "$ref": "#/entities/Summary" },
+      "description": "Generated content summaries"
+    },
+    "/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/Note" },
+      "description": "Generated study notes"
+    },
+    "/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Generated study flashcards"
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Generated custom quizzes"
+    },
+    "/planner/{planId}": {
+      "schema": { "$ref": "#/entities/Planner" },
+      "description": "Student schedule planner events"
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Dynamic workspace notifications"
+    },
+    "/progress/{userId}": {
+      "schema": { "$ref": "#/entities/Progress" },
+      "description": "Student performance logs and stats"
+    }
+  }
+}

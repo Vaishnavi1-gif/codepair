@@ -1,0 +1,6 @@
+{
+  "name": "Study Assistant Platform",
+  "description": "AI-powered study assistant for students to upload materials, generate summaries, notes, quizzes, flashcards, and solve doubts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
